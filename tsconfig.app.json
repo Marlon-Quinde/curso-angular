@@ -3,7 +3,9 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": []
+    "types": [],
+    "module": "ES2022",
+    "moduleResolution": "bundler"
   },
   "include": [
     "src/**/*.ts"
