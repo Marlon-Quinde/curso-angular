@@ -13,7 +13,6 @@ export class ButtonBootcamp {
   @Output() onClick: EventEmitter<string> = new EventEmitter<string>();
 
   handleClick() {
-    console.log('Holaaaaaa')
     this.onClick.emit('Hola desde el boton');
   }
 }
