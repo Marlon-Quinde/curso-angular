@@ -11,4 +11,8 @@ export const routes: Routes = [
     redirectTo: 'auth',
     pathMatch: 'full',
   },
+  {
+    path: '**',
+    loadComponent: () => import('./shared/components/page-not-found/page-not-found').then(c => c.PageNotFound),
+  },
 ];
