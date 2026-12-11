@@ -8,7 +8,8 @@ import { ButtonBootcamp } from '../../../shared/components/button-bootcamp/butto
   styleUrl: './login.css',
 })
 export class Login {
-  handleClick(event: string) {
-    console.log(event);
+
+  handleClick() {
+    console.log('Evento emitido')
   }
 }
