@@ -1,5 +1,7 @@
-import { Component, forwardRef, Input } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Component, inject, Input } from '@angular/core';
+import { AbstractControl, ControlValueAccessor, NgControl } from '@angular/forms';
+
+import { FormUtils } from '../../services/form-utils.service';
 
 @Component({
   selector: 'input-bootcamp',
@@ -7,13 +9,6 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   standalone: true,
   templateUrl: './input-bootcamp.html',
   styleUrl: './input-bootcamp.css',
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => InputBootcamp),
-      multi: true,
-    },
-  ],
 })
 export class InputBootcamp implements ControlValueAccessor {
   @Input() placeholder: string = 'Ingrese su texto';
@@ -24,8 +19,34 @@ export class InputBootcamp implements ControlValueAccessor {
   value = '';
   disabled = false;
 
+  private readonly formUtils = inject(FormUtils);
+  private readonly ngControl = inject(NgControl, { optional: true, self: true });
+
   private onChange: (value: string) => void = () => undefined;
   private onTouched: () => void = () => undefined;
+
+  constructor() {
+    if (this.ngControl) {
+      this.ngControl.valueAccessor = this;
+    }
+  }
+
+  get control(): AbstractControl | null {
+    return this.ngControl?.control ?? null;
+  }
+
+  get showError(): boolean {
+    const control = this.control;
+    return !!control && control.invalid && (control.touched || control.dirty);
+  }
+
+  getErrorMessage(): string {
+    if (!this.control) {
+      return '';
+    }
+
+    return this.formUtils.getErrorMessage(this.control, this.placeholder);
+  }
 
   writeValue(value: string | null): void {
     this.value = value ?? '';

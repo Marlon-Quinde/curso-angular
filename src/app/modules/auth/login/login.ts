@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { ButtonBootcamp } from '../../../shared/components/button-bootcamp/button-bootcamp';
 import { InputBootcamp } from '../../../shared/components/input-bootcamp/input-bootcamp';
@@ -19,10 +19,11 @@ import { InputBootcamp } from '../../../shared/components/input-bootcamp/input-b
 })
 export class Login {
   public formLogin: FormGroup = this.createFormLogin();
+  public router = inject(Router);
 
   private createFormLogin(): FormGroup {
     return new FormGroup({
-      email: new FormControl('', {
+      email: new FormControl('test@test.com', {
         validators: [Validators.required, Validators.email, Validators.maxLength(100)],
       }),
       password: new FormControl('', {
@@ -42,7 +43,7 @@ export class Login {
       this.formLogin.markAllAsTouched();
       return;
     }
-
+    this.router.navigate(['/home']);
     console.log(this.formLogin.getRawValue());
   }
 }

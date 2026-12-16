@@ -1,6 +1,4 @@
-<section
-  class="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-10"
->
+<section class="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-10">
   <div
     class="pointer-events-none absolute inset-0 bg-gradient-to-br from-sky-50 via-slate-50 to-sky-100"
     aria-hidden="true"
@@ -16,9 +14,7 @@
 
   <div class="relative w-full max-w-md">
     <header class="mb-8 text-center">
-      <p class="text-3xl font-semibold tracking-tight text-sky-800 sm:text-4xl">
-        Bootcamp ERP
-      </p>
+      <p class="text-3xl font-semibold tracking-tight text-sky-800 sm:text-4xl">Bootcamp ERP</p>
       <h1 class="mt-3 text-xl font-medium text-slate-700">Iniciar sesión</h1>
       <p class="mt-2 text-sm text-slate-500">
         Accede a tu espacio de trabajo con tu correo corporativo.
@@ -35,62 +31,21 @@
         <label for="email" class="block text-sm font-medium text-slate-700">
           Correo electrónico
         </label>
-        <input
-          id="email"
-          type="email"
+        <input-bootcamp
           formControlName="email"
+          type="email"
           autocomplete="email"
-          placeholder="nombre@empresa.com"
-          class="w-full rounded-lg border border-sky-200 bg-sky-50/40 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/30"
-          [class.border-rose-300]="showError('email')"
-          [class.focus:border-rose-400]="showError('email')"
-          [class.focus:ring-rose-300/40]="showError('email')"
+          placeholder="Correo electrónico"
         />
-        <!-- Error
-        @if (showError('email')) {
-          <p class="text-xs text-rose-600">
-            @if (formLogin.controls.email.hasError('required')) {
-              El correo es obligatorio.
-            } @else if (formLogin.controls.email.hasError('email')) {
-              Ingresa un correo válido.
-            } @else if (formLogin.controls.email.hasError('maxlength')) {
-              El correo no puede superar 100 caracteres.
-            }
-          </p>
-        }-->
       </div>
 
       <div class="space-y-1.5">
-        <label for="password" class="block text-sm font-medium text-slate-700">
-          Contraseña
-        </label>
-        <!-- Error
-        <input
-          id="password"
-          type="password"
-          formControlName="password"
-          autocomplete="current-password"
-          placeholder="Mínimo 8 caracteres"
-          class="w-full rounded-lg border border-sky-200 bg-sky-50/40 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/30"
-          [class.border-rose-300]="showError('password')"
-          [class.focus:border-rose-400]="showError('password')"
-          [class.focus:ring-rose-300/40]="showError('password')"
-        />
-
-        @if (showError('password')) {
-          <p class="text-xs text-rose-600">
-            @if (formLogin.controls.password.hasError('required')) {
-              La contraseña es obligatoria.
-            } @else if (formLogin.controls.password.hasError('minlength')) {
-              La contraseña debe tener al menos 8 caracteres.
-            } @else if (formLogin.controls.password.hasError('maxlength')) {
-              La contraseña no puede superar 50 caracteres.
-            }
-          </p>
-        }-->
+        <label for="password" class="block text-sm font-medium text-slate-700"> Contraseña </label>
         <input-bootcamp
           formControlName="password"
-          placeholder="Mínimo 10 caracteres"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Contraseña"
         />
       </div>
 
