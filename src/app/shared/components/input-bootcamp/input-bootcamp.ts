@@ -15,6 +15,7 @@ export class InputBootcamp implements ControlValueAccessor {
   @Input() type: string = 'text';
   @Input() id = '';
   @Input() autocomplete = 'off';
+  @Input() fieldName = 'Este campo';
 
   value = '';
   disabled = false;
@@ -45,7 +46,7 @@ export class InputBootcamp implements ControlValueAccessor {
       return '';
     }
 
-    return this.formUtils.getErrorMessage(this.control, this.placeholder);
+    return this.formUtils.getErrorMessage(this.control, this.fieldName);
   }
 
   writeValue(value: string | null): void {

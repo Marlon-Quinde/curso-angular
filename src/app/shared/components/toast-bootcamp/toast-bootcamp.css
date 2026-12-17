@@ -1,0 +1,80 @@
+:host {
+  display: contents;
+}
+
+:host ::ng-deep .toast-bootcamp {
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-style: solid;
+  box-shadow: 0 10px 25px -12px rgb(120 53 15 / 0.25);
+  font-size: 0.875rem;
+}
+
+:host ::ng-deep .toast-bootcamp .p-toast-message-content,
+:host ::ng-deep .toast-bootcamp__content {
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+:host ::ng-deep .toast-bootcamp .p-toast-summary {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+:host ::ng-deep .toast-bootcamp .p-toast-detail {
+  margin-top: 0.15rem;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+/* info — peach cálido */
+:host ::ng-deep .toast-bootcamp--info,
+:host ::ng-deep .p-toast-message-info.toast-bootcamp {
+  background: #fff7ed;
+  border-color: #fb923c;
+  color: #9a3412;
+}
+
+:host ::ng-deep .toast-bootcamp--info .p-toast-message-icon,
+:host ::ng-deep .p-toast-message-info.toast-bootcamp .p-toast-message-icon {
+  color: #fb923c;
+}
+
+/* success — lima cálida */
+:host ::ng-deep .toast-bootcamp--success,
+:host ::ng-deep .p-toast-message-success.toast-bootcamp {
+  background: #f7fee7;
+  border-color: #65a30d;
+  color: #3f6212;
+}
+
+:host ::ng-deep .toast-bootcamp--success .p-toast-message-icon,
+:host ::ng-deep .p-toast-message-success.toast-bootcamp .p-toast-message-icon {
+  color: #65a30d;
+}
+
+/* warn — ámbar */
+:host ::ng-deep .toast-bootcamp--warn,
+:host ::ng-deep .p-toast-message-warn.toast-bootcamp {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+:host ::ng-deep .toast-bootcamp--warn .p-toast-message-icon,
+:host ::ng-deep .p-toast-message-warn.toast-bootcamp .p-toast-message-icon {
+  color: #d97706;
+}
+
+/* error — coral */
+:host ::ng-deep .toast-bootcamp--error,
+:host ::ng-deep .p-toast-message-error.toast-bootcamp {
+  background: #fff1f2;
+  border-color: #e11d48;
+  color: #9f1239;
+}
+
+:host ::ng-deep .toast-bootcamp--error .p-toast-message-icon,
+:host ::ng-deep .p-toast-message-error.toast-bootcamp .p-toast-message-icon {
+  color: #e11d48;
+}
