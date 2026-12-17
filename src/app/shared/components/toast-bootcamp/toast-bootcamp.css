@@ -24,7 +24,6 @@
 :host ::ng-deep .toast-bootcamp .p-toast-detail {
   margin-top: 0.15rem;
   line-height: 1.4;
-  opacity: 0.9;
 }
 
 /* info — peach cálido */
@@ -32,6 +31,13 @@
 :host ::ng-deep .p-toast-message-info.toast-bootcamp {
   background: #fff7ed;
   border-color: #fb923c;
+  color: #9a3412;
+}
+
+:host ::ng-deep .toast-bootcamp--info .p-toast-summary,
+:host ::ng-deep .toast-bootcamp--info .p-toast-detail,
+:host ::ng-deep .p-toast-message-info.toast-bootcamp .p-toast-summary,
+:host ::ng-deep .p-toast-message-info.toast-bootcamp .p-toast-detail {
   color: #9a3412;
 }
 
@@ -48,6 +54,13 @@
   color: #3f6212;
 }
 
+:host ::ng-deep .toast-bootcamp--success .p-toast-summary,
+:host ::ng-deep .toast-bootcamp--success .p-toast-detail,
+:host ::ng-deep .p-toast-message-success.toast-bootcamp .p-toast-summary,
+:host ::ng-deep .p-toast-message-success.toast-bootcamp .p-toast-detail {
+  color: #3f6212;
+}
+
 :host ::ng-deep .toast-bootcamp--success .p-toast-message-icon,
 :host ::ng-deep .p-toast-message-success.toast-bootcamp .p-toast-message-icon {
   color: #65a30d;
@@ -61,6 +74,13 @@
   color: #92400e;
 }
 
+:host ::ng-deep .toast-bootcamp--warn .p-toast-summary,
+:host ::ng-deep .toast-bootcamp--warn .p-toast-detail,
+:host ::ng-deep .p-toast-message-warn.toast-bootcamp .p-toast-summary,
+:host ::ng-deep .p-toast-message-warn.toast-bootcamp .p-toast-detail {
+  color: #92400e;
+}
+
 :host ::ng-deep .toast-bootcamp--warn .p-toast-message-icon,
 :host ::ng-deep .p-toast-message-warn.toast-bootcamp .p-toast-message-icon {
   color: #d97706;
@@ -71,6 +91,13 @@
 :host ::ng-deep .p-toast-message-error.toast-bootcamp {
   background: #fff1f2;
   border-color: #e11d48;
+  color: #9f1239;
+}
+
+:host ::ng-deep .toast-bootcamp--error .p-toast-summary,
+:host ::ng-deep .toast-bootcamp--error .p-toast-detail,
+:host ::ng-deep .p-toast-message-error.toast-bootcamp .p-toast-summary,
+:host ::ng-deep .p-toast-message-error.toast-bootcamp .p-toast-detail {
   color: #9f1239;
 }
 

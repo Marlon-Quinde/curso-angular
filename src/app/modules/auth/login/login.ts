@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { ButtonBootcamp } from '../../../shared/components/button-bootcamp/button-bootcamp';
 import { InputBootcamp } from '../../../shared/components/input-bootcamp/input-bootcamp';
+import { ToastBootcampService } from '../../../shared/services/toast-bootcamp.service';
 
 @Component({
   selector: 'app-login',
@@ -20,6 +21,12 @@ import { InputBootcamp } from '../../../shared/components/input-bootcamp/input-b
 export class Login {
   public formLogin: FormGroup = this.createFormLogin();
   public router = inject(Router);
+  private readonly toast = inject(ToastBootcampService);
+
+  private readonly validCredentials = {
+    email: 'test@test.com',
+    password: '12345678',
+  };
 
   private createFormLogin(): FormGroup {
     return new FormGroup({
@@ -38,12 +45,28 @@ export class Login {
   }
 
   onSubmit() {
-
     if (this.formLogin.invalid) {
       this.formLogin.markAllAsTouched();
+      this.toast.error(
+        'No se pudo iniciar sesión',
+        'Revisa el correo y la contraseña e intenta nuevamente.',
+      );
       return;
     }
+
+    const { email, password } = this.formLogin.getRawValue();
+    const isValidLogin =
+      email === this.validCredentials.email && password === this.validCredentials.password;
+
+    if (!isValidLogin) {
+      this.toast.error(
+        'Credenciales incorrectas',
+        'El correo o la contraseña no son válidos.',
+      );
+      return;
+    }
+
+    this.toast.success('Sesión iniciada', 'Bienvenido a Bootcamp ERP.');
     this.router.navigate(['/home']);
-    console.log(this.formLogin.getRawValue());
   }
 }
