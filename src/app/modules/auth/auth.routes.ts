@@ -20,6 +20,6 @@ export const authRoutes: Routes = [
   },
   {
     path: '**',
-    loadComponent: () => import('../../shared/components/page-not-found/page-not-found').then(c => c.PageNotFound),
+    loadComponent: () => import('@shared/components/page-not-found/page-not-found').then(c => c.PageNotFound),
   },
 ];

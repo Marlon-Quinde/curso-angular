@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
-import { ButtonBootcamp } from '../../../../shared/components/button-bootcamp/button-bootcamp';
-import { InputBootcamp } from '../../../../shared/components/input-bootcamp/input-bootcamp';
-import { ToastBootcampService } from '../../../../shared/services/toast-bootcamp.service';
+import { ButtonBootcamp } from '@shared/components/button-bootcamp/button-bootcamp';
+import { InputBootcamp } from '@shared/components/input-bootcamp/input-bootcamp';
+import { ToastBootcampService } from '@shared/services/toast-bootcamp.service';
 import { AuthUsersService } from '../../services/auth-users.service';
+import { ILoginUser } from '../../interfaces/ILoginUser.interface';
 
 @Component({
   selector: 'app-login',
@@ -17,23 +18,18 @@ import { AuthUsersService } from '../../services/auth-users.service';
 export class Login {
   public formLogin: FormGroup = this.createFormLogin();
   public router = inject(Router);
+  private readonly _authService = inject(AuthUsersService);
   private readonly toast = inject(ToastBootcampService);
-  private readonly authUsers = inject(AuthUsersService);
 
   private createFormLogin(): FormGroup {
     return new FormGroup({
-      email: new FormControl('test@test.com', {
+      email: new FormControl('', {
         validators: [Validators.required, Validators.email, Validators.maxLength(100)],
       }),
       password: new FormControl('', {
         validators: [Validators.required, Validators.minLength(8), Validators.maxLength(50)],
       }),
     });
-  }
-
-  showError(controlName: 'email' | 'password'): boolean {
-    const control = this.formLogin.controls[controlName];
-    return control.invalid && (control.touched || control.dirty);
   }
 
   onSubmit() {
@@ -47,14 +43,23 @@ export class Login {
     }
 
     const { email, password } = this.formLogin.getRawValue();
-    const isValidLogin = this.authUsers.validateLogin(email, password);
 
-    if (!isValidLogin) {
-      this.toast.error('Credenciales incorrectas', 'El correo o la contraseña no son válidos.');
-      return;
+    const payload: ILoginUser = {
+      password,
+      userName: email,
     }
-
-    this.toast.success('Sesión iniciada', 'Bienvenido a Bootcamp ERP.');
-    this.router.navigate(['/home']);
+    this._authService.login(payload).subscribe({
+      next: (response) => {
+        if(response.success && response.data.token){
+          this.toast.success('Sesión iniciada', response.message);
+          this.router.navigate(['/home']);
+        } else {
+          this.toast.error('Error', response.message);
+        }
+      },
+      error: (error) => {
+        this.toast.error('Error', error.message);
+      }
+    })
   }
 }

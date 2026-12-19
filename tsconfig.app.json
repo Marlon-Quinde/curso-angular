@@ -5,7 +5,11 @@
   "compilerOptions": {
     "types": [],
     "module": "ES2022",
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "paths": {
+      "@shared/*": ["./src/app/shared/*"]
+    }
   },
   "include": [
     "src/**/*.ts"

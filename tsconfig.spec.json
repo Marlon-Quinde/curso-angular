@@ -5,7 +5,11 @@
   "compilerOptions": {
     "types": [
       "vitest/globals"
-    ]
+    ],
+    "noEmit": true,
+    "paths": {
+      "@shared/*": ["./src/app/shared/*"]
+    }
   },
   "include": [
     "src/**/*.d.ts",

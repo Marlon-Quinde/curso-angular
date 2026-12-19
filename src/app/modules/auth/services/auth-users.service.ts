@@ -1,4 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { ILoginUser } from '../interfaces/ILoginUser.interface';
+import { HttpClient } from '@angular/common/http';
+import { IHTTPAPIResponse } from '@shared/interfaces/IHTTPAPIResponse.interface';
+import { ILoginUserResponse } from '../interfaces/ILoginUserResponse.interface';
+import { environment } from '../../../environments/environments';
+import { Observable } from 'rxjs';
 
 export interface RegisteredUser {
   name: string;
@@ -17,6 +23,10 @@ const INITIAL_USER: RegisteredUser = {
   providedIn: 'root',
 })
 export class AuthUsersService {
+
+  private readonly _http = inject(HttpClient);
+  private readonly _baseUrl = environment.apiUrl;
+
   constructor() {
     this.ensureInitialUser();
   }
@@ -67,5 +77,10 @@ export class AuthUsersService {
 
   private saveUsers(users: RegisteredUser[]): void {
     localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  }
+
+  login(payload: ILoginUser): Observable<IHTTPAPIResponse<ILoginUserResponse>> {
+    const url: string = `${this._baseUrl}/User/LoginUser`;
+    return this._http.post<IHTTPAPIResponse<ILoginUserResponse>>(url, payload);
   }
 }
