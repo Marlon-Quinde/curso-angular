@@ -3,15 +3,15 @@ import { Routes } from "@angular/router";
 export const authRoutes: Routes = [
   {
     path: 'login',
-    loadComponent: () => import('./login/login').then(c => c.Login),
+    loadComponent: () => import('./pages/login/login').then(c => c.Login),
   },
   {
     path: 'recovery-password',
-    loadComponent: () => import('./recovery-password/recovery-password').then(c => c.RecoveryPassword),
+    loadComponent: () => import('./pages/recovery-password/recovery-password').then(c => c.RecoveryPassword),
   },
   {
     path: 'register',
-    loadComponent: () => import('./register/register').then(c => c.Register),
+    loadComponent: () => import('./pages/register/register').then(c => c.Register),
   },
   {
     path: '',

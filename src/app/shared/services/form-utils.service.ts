@@ -13,9 +13,7 @@ export class FormUtils {
       return errorMessage;
     }
 
-    const errorKey = ['required', 'maxlength', 'minlength', 'email', 'pattern', 'custom'].find(
-      (key) => key in errors,
-    ) ?? Object.keys(errors)[0];
+    const errorKey = Object.keys(errors)[0];
 
     switch (errorKey) {
       case 'required':

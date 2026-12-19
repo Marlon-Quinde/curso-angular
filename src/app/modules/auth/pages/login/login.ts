@@ -2,10 +2,10 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
-import { ButtonBootcamp } from '../../../shared/components/button-bootcamp/button-bootcamp';
-import { InputBootcamp } from '../../../shared/components/input-bootcamp/input-bootcamp';
-import { ToastBootcampService } from '../../../shared/services/toast-bootcamp.service';
-import { AuthUsersService } from '../services/auth-users.service';
+import { ButtonBootcamp } from '../../../../shared/components/button-bootcamp/button-bootcamp';
+import { InputBootcamp } from '../../../../shared/components/input-bootcamp/input-bootcamp';
+import { ToastBootcampService } from '../../../../shared/services/toast-bootcamp.service';
+import { AuthUsersService } from '../../services/auth-users.service';
 
 @Component({
   selector: 'app-login',
