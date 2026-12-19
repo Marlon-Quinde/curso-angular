@@ -13,14 +13,16 @@ export class FormUtils {
       return errorMessage;
     }
 
-    const errorKey = Object.keys(errors)[0];
+    const errorKey = ['required', 'maxlength', 'minlength', 'email', 'pattern', 'custom'].find(
+      (key) => key in errors,
+    ) ?? Object.keys(errors)[0];
 
     switch (errorKey) {
       case 'required':
         errorMessage += 'es requerido';
         break;
       case 'maxlength':
-        errorMessage += `debe tener menos de ${errors['maxlength'].requiredLength} caracteres`;
+        errorMessage += `no puede tener más de ${errors['maxlength'].requiredLength} caracteres`;
         break;
       case 'email':
         errorMessage += 'debe ser un email válido';

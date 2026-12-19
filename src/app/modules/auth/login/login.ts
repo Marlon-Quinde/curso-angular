@@ -5,15 +5,11 @@ import { Router, RouterLink } from '@angular/router';
 import { ButtonBootcamp } from '../../../shared/components/button-bootcamp/button-bootcamp';
 import { InputBootcamp } from '../../../shared/components/input-bootcamp/input-bootcamp';
 import { ToastBootcampService } from '../../../shared/services/toast-bootcamp.service';
+import { AuthUsersService } from '../services/auth-users.service';
 
 @Component({
   selector: 'app-login',
-  imports: [
-    ButtonBootcamp,
-    InputBootcamp,
-
-    ReactiveFormsModule,
-    RouterLink],
+  imports: [ButtonBootcamp, InputBootcamp, ReactiveFormsModule, RouterLink],
   standalone: true,
   templateUrl: './login.html',
   styleUrl: './login.css',
@@ -22,11 +18,7 @@ export class Login {
   public formLogin: FormGroup = this.createFormLogin();
   public router = inject(Router);
   private readonly toast = inject(ToastBootcampService);
-
-  private readonly validCredentials = {
-    email: 'test@test.com',
-    password: '12345678',
-  };
+  private readonly authUsers = inject(AuthUsersService);
 
   private createFormLogin(): FormGroup {
     return new FormGroup({
@@ -41,7 +33,7 @@ export class Login {
 
   showError(controlName: 'email' | 'password'): boolean {
     const control = this.formLogin.controls[controlName];
-    return control.invalid && (control.touched || control.dirty );
+    return control.invalid && (control.touched || control.dirty);
   }
 
   onSubmit() {
@@ -55,14 +47,10 @@ export class Login {
     }
 
     const { email, password } = this.formLogin.getRawValue();
-    const isValidLogin =
-      email === this.validCredentials.email && password === this.validCredentials.password;
+    const isValidLogin = this.authUsers.validateLogin(email, password);
 
     if (!isValidLogin) {
-      this.toast.error(
-        'Credenciales incorrectas',
-        'El correo o la contraseña no son válidos.',
-      );
+      this.toast.error('Credenciales incorrectas', 'El correo o la contraseña no son válidos.');
       return;
     }
 

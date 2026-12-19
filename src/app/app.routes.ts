@@ -7,6 +7,10 @@ export const routes: Routes = [
       import('./modules/auth/auth.routes').then((m) => m.authRoutes),
   },
   {
+    path: 'home',
+    loadComponent: () => import('./modules/home/home').then((c) => c.Home),
+  },
+  {
     path: '',
     redirectTo: 'auth',
     pathMatch: 'full',

@@ -10,6 +10,10 @@ export const authRoutes: Routes = [
     loadComponent: () => import('./recovery-password/recovery-password').then(c => c.RecoveryPassword),
   },
   {
+    path: 'register',
+    loadComponent: () => import('./register/register').then(c => c.Register),
+  },
+  {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full',

@@ -1,4 +1,5 @@
-import { Component, inject, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, ControlValueAccessor, NgControl } from '@angular/forms';
 
 import { FormUtils } from '../../services/form-utils.service';
@@ -10,7 +11,7 @@ import { FormUtils } from '../../services/form-utils.service';
   templateUrl: './input-bootcamp.html',
   styleUrl: './input-bootcamp.css',
 })
-export class InputBootcamp implements ControlValueAccessor {
+export class InputBootcamp implements ControlValueAccessor, OnInit {
   @Input() placeholder: string = 'Ingrese su texto';
   @Input() type: string = 'text';
   @Input() id = '';
@@ -22,6 +23,8 @@ export class InputBootcamp implements ControlValueAccessor {
 
   private readonly formUtils = inject(FormUtils);
   private readonly ngControl = inject(NgControl, { optional: true, self: true });
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
 
   private onChange: (value: string) => void = () => undefined;
   private onTouched: () => void = () => undefined;
@@ -30,6 +33,12 @@ export class InputBootcamp implements ControlValueAccessor {
     if (this.ngControl) {
       this.ngControl.valueAccessor = this;
     }
+  }
+
+  ngOnInit(): void {
+    this.control?.events.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      this.changeDetector.markForCheck();
+    });
   }
 
   get control(): AbstractControl | null {
