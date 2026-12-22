@@ -13,7 +13,7 @@
 
     <form
       class="space-y-5 rounded-2xl border border-sky-100/80 bg-white/80 p-6 shadow-sm backdrop-blur-sm sm:p-8"
-      [formGroup]="form"
+      [formGroup]="formRegister"
       (ngSubmit)="onSubmit()"
       novalidate
     >
@@ -29,13 +29,12 @@
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-slate-700">Correo electrónico</label>
+        <label class="block text-sm font-medium text-slate-700">Usuario</label>
         <input-bootcamp
-          formControlName="email"
-          type="email"
-          autocomplete="email"
-          placeholder="example@example.com"
-          fieldName="Correo electrónico"
+          formControlName="username"
+          type="text"
+          placeholder="Usuario"
+          fieldName="Usuario"
         />
       </div>
 

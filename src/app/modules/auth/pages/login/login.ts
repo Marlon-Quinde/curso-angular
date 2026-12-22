@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { ButtonBootcamp } from '@shared/components/button-bootcamp/button-bootcamp';
 import { InputBootcamp } from '@shared/components/input-bootcamp/input-bootcamp';
 import { ToastBootcampService } from '@shared/services/toast-bootcamp.service';
-import { AuthUsersService } from '../../services/auth-users.service';
+import { AuthService } from '../../services/auth.service';
 import { ILoginUser } from '../../interfaces/ILoginUser.interface';
 
 @Component({
@@ -18,13 +18,13 @@ import { ILoginUser } from '../../interfaces/ILoginUser.interface';
 export class Login {
   public formLogin: FormGroup = this.createFormLogin();
   public router = inject(Router);
-  private readonly _authService = inject(AuthUsersService);
+  private readonly _authService = inject(AuthService);
   private readonly toast = inject(ToastBootcampService);
 
   private createFormLogin(): FormGroup {
     return new FormGroup({
-      email: new FormControl('', {
-        validators: [Validators.required, Validators.email, Validators.maxLength(100)],
+      username: new FormControl('', {
+        validators: [Validators.required, Validators.maxLength(100)],
       }),
       password: new FormControl('', {
         validators: [Validators.required, Validators.minLength(8), Validators.maxLength(50)],
@@ -42,11 +42,11 @@ export class Login {
       return;
     }
 
-    const { email, password } = this.formLogin.getRawValue();
+    const { username, password } = this.formLogin.getRawValue();
 
     const payload: ILoginUser = {
       password,
-      userName: email,
+      userName: username,
     }
     this._authService.login(payload).subscribe({
       next: (response) => {

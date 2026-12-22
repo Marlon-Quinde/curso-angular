@@ -60,7 +60,8 @@
               "buildTarget": "curso-angular:build:production"
             },
             "development": {
-              "buildTarget": "curso-angular:build:development"
+              "buildTarget": "curso-angular:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

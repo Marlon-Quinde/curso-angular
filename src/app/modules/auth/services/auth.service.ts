@@ -1,0 +1,40 @@
+import { Injectable, inject } from '@angular/core';
+import { ILoginUser } from '../interfaces/ILoginUser.interface';
+import { HttpClient } from '@angular/common/http';
+import { IHTTPAPIResponse } from '@shared/interfaces/IHTTPAPIResponse.interface';
+import { ILoginUserResponse } from '../interfaces/ILoginUserResponse.interface';
+import { environment } from '../../../environments/environments';
+import { Observable } from 'rxjs';
+import { ICreateUser } from '../interfaces/ICreateUser.interface';
+
+export interface RegisteredUser {
+  name: string;
+  email: string;
+  password: string;
+}
+
+const USERS_KEY = 'bootcamp_registered_users';
+const INITIAL_USER: RegisteredUser = {
+  name: 'Usuario inicial',
+  email: 'test@test.com',
+  password: '12345678',
+};
+
+@Injectable({
+  providedIn: 'root',
+})
+export class AuthService {
+
+  private readonly _http = inject(HttpClient);
+  private readonly _baseUrl = environment.apiUrl;
+
+  login(payload: ILoginUser): Observable<IHTTPAPIResponse<ILoginUserResponse>> {
+    const url: string = `${this._baseUrl}/User/LoginUser`;
+    return this._http.post<IHTTPAPIResponse<ILoginUserResponse>>(url, payload);
+  }
+
+  createUser(payload: ICreateUser): Observable<IHTTPAPIResponse<string>> {
+    const url: string = `${this._baseUrl}/User/CreateUser`;
+    return this._http.post<IHTTPAPIResponse<string>>(url, payload);
+  }
+}

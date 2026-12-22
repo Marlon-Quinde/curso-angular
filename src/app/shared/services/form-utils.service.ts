@@ -34,10 +34,37 @@ export class FormUtils {
       case 'custom':
         errorMessage += errors['custom'].message;
         break;
+      case 'misMatch':
+        errorMessage += 'debe ser igual al campo anterior';
+        break;
       default:
-        errorMessage += 'tiene un error';
+        errorMessage += `tiene un error no controlado: ${errorKey}`;
     }
 
     return errorMessage;
+  }
+
+  validateControlCompare(controlName: string) {
+    return (control: AbstractControl): ValidationErrors | null => {
+      // ? Valida que el controlador principal exista
+      if (!control.parent) {
+        return null; // aún no está inicializado
+      }
+
+      // ? Valida que el segundo controlador exista
+      const otherControl = control.parent.get(controlName);
+      if (!otherControl) {
+        return null;
+      }
+
+      // ? Comparar campos
+      if (control.value !== otherControl.value) {
+        return {
+          misMatch: true,
+        }; // ❌ no coinciden
+      }
+
+      return null;
+    };
   }
 }

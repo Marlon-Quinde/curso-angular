@@ -5,7 +5,9 @@ import { Router, RouterLink } from '@angular/router';
 import { ButtonBootcamp } from '../../../../shared/components/button-bootcamp/button-bootcamp';
 import { InputBootcamp } from '../../../../shared/components/input-bootcamp/input-bootcamp';
 import { ToastBootcampService } from '../../../../shared/services/toast-bootcamp.service';
-import { AuthUsersService } from '../../services/auth-users.service';
+import { AuthService } from '../../services/auth.service';
+import { FormUtils } from '@shared/services/form-utils.service';
+import { ICreateUser } from '../../interfaces/ICreateUser.interface';
 
 @Component({
   selector: 'app-register',
@@ -14,50 +16,73 @@ import { AuthUsersService } from '../../services/auth-users.service';
   templateUrl: './register.html',
 })
 export class Register {
-  private readonly toast = inject(ToastBootcampService);
-  private readonly router = inject(Router);
-  private readonly authUsers = inject(AuthUsersService);
+  private readonly _toast = inject(ToastBootcampService);
+  private readonly _router = inject(Router);
+  private readonly _authService = inject(AuthService);
+  private readonly _formUtils = inject(FormUtils);
 
-  form = new FormGroup({
-    name: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required, Validators.maxLength(100)],
-    }),
-    email: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required, Validators.email, Validators.maxLength(100)],
-    }),
-    password: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required, Validators.minLength(8), Validators.maxLength(50)],
-    }),
-    confirmPassword: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required],
-    }),
-  });
+  public formRegister: FormGroup = this.createFormRegister();
+
+  createFormRegister(): FormGroup {
+    return new FormGroup({
+      name: new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.maxLength(100)],
+      }),
+      username: new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.maxLength(30)],
+      }),
+      password: new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.maxLength(50)],
+      }),
+      confirmPassword: new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.maxLength(50),
+          this._formUtils.validateControlCompare('password')
+        ],
+      }),
+    })
+  }
 
   onSubmit() {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      this.toast.error('No se pudo registrar', 'Revisa los datos e intenta nuevamente.');
+    if (this.formRegister.invalid) {
+      this.formRegister.markAllAsTouched();
+      this._toast.error('No se pudo registrar', 'Revisa los datos e intenta nuevamente.');
       return;
     }
 
-    const { name, email, password, confirmPassword } = this.form.getRawValue();
+    const { name, username, password } = this.formRegister.getRawValue();
 
-    if (password !== confirmPassword) {
-      this.toast.error('Contraseñas distintas', 'La clave y la confirmación no coinciden.');
-      return;
+    const payload: ICreateUser = {
+      name,
+      userName: username,
+      password,
     }
 
-    const created = this.authUsers.register({ name, email, password });
-    if (!created) {
-      this.toast.error('No se pudo registrar', 'Ese correo ya está registrado.');
-      return;
-    }
-
-    this.toast.success('Cuenta creada', 'Ya puedes iniciar sesión con tu correo y clave.');
-    void this.router.navigate(['/auth/login']);
+    this._authService.createUser(payload).subscribe({
+      next: (response) => {
+        if (response.success) {
+          this._toast.success('Ya puedes iniciar sesión con tu correo y clave.', response.message);
+          this._router.navigate(['/auth/login']);
+        } else {
+          this._toast.error('No se pudo registrar', response.message);
+        }
+      },
+      error: (error) => {
+        this._toast.error('No se pudo registrar', error.message);
+      }
+    })
   }
 }
