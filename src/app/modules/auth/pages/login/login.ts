@@ -7,6 +7,7 @@ import { InputBootcamp } from '@shared/components/input-bootcamp/input-bootcamp'
 import { ToastBootcampService } from '@shared/services/toast-bootcamp.service';
 import { AuthService } from '../../services/auth.service';
 import { ILoginUser } from '../../interfaces/ILoginUser.interface';
+import { LocalStorageService } from '@shared/services/local-storage.service';
 
 @Component({
   selector: 'app-login',
@@ -20,6 +21,7 @@ export class Login {
   public router = inject(Router);
   private readonly _authService = inject(AuthService);
   private readonly toast = inject(ToastBootcampService);
+  private readonly _localStorage = inject(LocalStorageService);
 
   private createFormLogin(): FormGroup {
     return new FormGroup({
@@ -51,6 +53,7 @@ export class Login {
     this._authService.login(payload).subscribe({
       next: (response) => {
         if(response.success && response.data.token){
+          this._localStorage.setItem('token', response.data.token);
           this.toast.success('Sesión iniciada', response.message);
           this.router.navigate(['/home']);
         } else {
