@@ -37,6 +37,13 @@ export class Register {
           Validators.required,
           Validators.maxLength(30)],
       }),
+      email: new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.email,
+          Validators.maxLength(50)],
+      }),
       password: new FormControl('', {
         nonNullable: true,
         validators: [
@@ -63,12 +70,13 @@ export class Register {
       return;
     }
 
-    const { name, username, password } = this.formRegister.getRawValue();
+    const { name, username, password, email } = this.formRegister.getRawValue();
 
     const payload: ICreateUser = {
       name,
       userName: username,
       password,
+      email,
     }
 
     this._authService.createUser(payload).subscribe({
