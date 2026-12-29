@@ -9,6 +9,7 @@ import { AuthService } from '../../services/auth.service';
 import { FormUtils } from '@shared/services/form-utils.service';
 import { ICreateUser } from '../../interfaces/ICreateUser.interface';
 
+/** Pantalla de registro para crear una nueva cuenta de usuario. */
 @Component({
   selector: 'app-register',
   standalone: true,
@@ -23,6 +24,7 @@ export class Register {
 
   public formRegister: FormGroup = this.createFormRegister();
 
+  /** Crea el formulario de registro con sus campos y validaciones. */
   createFormRegister(): FormGroup {
     return new FormGroup({
       name: new FormControl('', {
@@ -63,6 +65,7 @@ export class Register {
     })
   }
 
+  /** Valida el formulario y envía los datos para crear el usuario. */
   onSubmit() {
     if (this.formRegister.invalid) {
       this.formRegister.markAllAsTouched();

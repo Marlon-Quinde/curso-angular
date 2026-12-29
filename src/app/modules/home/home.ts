@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+/** Pantalla de inicio que se muestra después de iniciar sesión. */
 @Component({
   selector: 'app-home',
   standalone: true,

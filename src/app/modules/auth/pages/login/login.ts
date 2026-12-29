@@ -9,6 +9,7 @@ import { AuthService } from '../../services/auth.service';
 import { ILoginUser } from '../../interfaces/ILoginUser.interface';
 import { LocalStorageService } from '@shared/services/local-storage.service';
 
+/** Pantalla de inicio de sesión para acceder a la aplicación. */
 @Component({
   selector: 'app-login',
   imports: [ButtonBootcamp, InputBootcamp, ReactiveFormsModule, RouterLink],
@@ -23,6 +24,7 @@ export class Login {
   private readonly toast = inject(ToastBootcampService);
   private readonly _localStorage = inject(LocalStorageService);
 
+  /** Crea el formulario de login con sus campos y validaciones. */
   private createFormLogin(): FormGroup {
     return new FormGroup({
       username: new FormControl('', {
@@ -34,6 +36,7 @@ export class Login {
     });
   }
 
+  /** Valida el formulario, inicia sesión y guarda el token recibido. */
   onSubmit() {
     if (this.formLogin.invalid) {
       this.formLogin.markAllAsTouched();

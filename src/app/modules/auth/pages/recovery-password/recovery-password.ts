@@ -6,6 +6,7 @@ import { ButtonBootcamp } from '../../../../shared/components/button-bootcamp/bu
 import { InputBootcamp } from '../../../../shared/components/input-bootcamp/input-bootcamp';
 import { ToastBootcampService } from '../../../../shared/services/toast-bootcamp.service';
 
+/** Pantalla para solicitar la recuperación de la contraseña. */
 @Component({
   selector: 'app-recovery-password',
   standalone: true,
@@ -24,6 +25,7 @@ export class RecoveryPassword {
     }),
   });
 
+  /** Valida el correo, confirma la solicitud y regresa al login. */
   onSubmit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();

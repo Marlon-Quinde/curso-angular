@@ -20,6 +20,7 @@ const INITIAL_USER: RegisteredUser = {
   password: '12345678',
 };
 
+/** Servicio que gestiona la autenticación y el registro de usuarios con la API. */
 @Injectable({
   providedIn: 'root',
 })
@@ -28,11 +29,13 @@ export class AuthService {
   private readonly _http = inject(HttpClient);
   private readonly _baseUrl = environment.apiUrl;
 
+  /** Envía las credenciales a la API para iniciar sesión. */
   login(payload: ILoginUser): Observable<IHTTPAPIResponse<ILoginUserResponse>> {
     const url: string = `${this._baseUrl}/User/LoginUser`;
     return this._http.post<IHTTPAPIResponse<ILoginUserResponse>>(url, payload);
   }
 
+  /** Envía a la API los datos de un nuevo usuario para registrarlo. */
   createUser(payload: ICreateUser): Observable<IHTTPAPIResponse<string>> {
     const url: string = `${this._baseUrl}/User/CreateUser`;
     return this._http.post<IHTTPAPIResponse<string>>(url, payload);

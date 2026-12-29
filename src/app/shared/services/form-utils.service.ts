@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 
+/** Servicio con utilidades para validar formularios y mostrar errores. */
 @Injectable({ providedIn: 'root' })
 export class FormUtils {
 
+  /** Genera un mensaje legible para el primer error de un control. */
   getErrorMessage(control: AbstractControl, fieldName: string = 'Este campo'): string {
     let errorMessage = `${fieldName} `;
 
@@ -44,6 +46,7 @@ export class FormUtils {
     return errorMessage;
   }
 
+  /** Crea un validador que comprueba que dos campos tengan el mismo valor. */
   validateControlCompare(controlName: string) {
     return (control: AbstractControl): ValidationErrors | null => {
       // ? Valida que el controlador principal exista

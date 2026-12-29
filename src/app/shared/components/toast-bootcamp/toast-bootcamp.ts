@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Toast } from 'primeng/toast';
 
+/** Componente global que renderiza las notificaciones toast. */
 @Component({
   selector: 'toast-bootcamp',
   standalone: true,
