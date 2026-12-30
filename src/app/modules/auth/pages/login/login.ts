@@ -8,6 +8,8 @@ import { ToastBootcampService } from '@shared/services/toast-bootcamp.service';
 import { AuthService } from '../../services/auth.service';
 import { ILoginUser } from '../../interfaces/ILoginUser.interface';
 import { LocalStorageService } from '@shared/services/local-storage.service';
+import { EnumKeys } from '@shared/enums/keys';
+import { URL_ROUTES } from '@shared/const/url-routes';
 
 /** Pantalla de inicio de sesión para acceder a la aplicación. */
 @Component({
@@ -56,9 +58,9 @@ export class Login {
     this._authService.login(payload).subscribe({
       next: (response) => {
         if(response.success && response.data.token){
-          this._localStorage.setItem('token', response.data.token);
+          this._localStorage.setItem(EnumKeys.TOKEN, response.data.token);
           this.toast.success('Sesión iniciada', response.message);
-          this.router.navigate(['/home']);
+          this.router.navigate([URL_ROUTES.HOME]);
         } else {
           this.toast.error('Error', response.message);
         }

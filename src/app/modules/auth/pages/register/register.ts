@@ -8,6 +8,7 @@ import { ToastBootcampService } from '../../../../shared/services/toast-bootcamp
 import { AuthService } from '../../services/auth.service';
 import { FormUtils } from '@shared/services/form-utils.service';
 import { ICreateUser } from '../../interfaces/ICreateUser.interface';
+import { URL_ROUTES } from '@shared/const/url-routes';
 
 /** Pantalla de registro para crear una nueva cuenta de usuario. */
 @Component({
@@ -86,7 +87,7 @@ export class Register {
       next: (response) => {
         if (response.success) {
           this._toast.success('Ya puedes iniciar sesión con tu correo y clave.', response.message);
-          this._router.navigate(['/auth/login']);
+          this._router.navigate([URL_ROUTES.LOGIN]);
         } else {
           this._toast.error('No se pudo registrar', response.message);
         }

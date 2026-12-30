@@ -6,6 +6,8 @@ import { ILoginUserResponse } from '../interfaces/ILoginUserResponse.interface';
 import { environment } from '../../../environments/environments';
 import { Observable } from 'rxjs';
 import { ICreateUser } from '../interfaces/ICreateUser.interface';
+import { IResetPasswordUser } from '../interfaces/IResetPasswordUser.interface';
+import { ISendResetPasswordUser } from '../interfaces/ISendResetPasswordUser.interface';
 
 export interface RegisteredUser {
   name: string;
@@ -38,6 +40,15 @@ export class AuthService {
   /** Envía a la API los datos de un nuevo usuario para registrarlo. */
   createUser(payload: ICreateUser): Observable<IHTTPAPIResponse<string>> {
     const url: string = `${this._baseUrl}/User/CreateUser`;
+    return this._http.post<IHTTPAPIResponse<string>>(url, payload);
+  }
+
+  sendResetPasswordUser(payload: ISendResetPasswordUser): Observable<IHTTPAPIResponse<null>> {
+    const url: string = `${this._baseUrl}/User/SendResetPasswordUser`;
+    return this._http.post<IHTTPAPIResponse<null>>(url, payload);
+  }
+  resetPasswordUser(payload: IResetPasswordUser): Observable<IHTTPAPIResponse<string>> {
+    const url: string = `${this._baseUrl}/User/ResetPasswordUser`;
     return this._http.post<IHTTPAPIResponse<string>>(url, payload);
   }
 }
